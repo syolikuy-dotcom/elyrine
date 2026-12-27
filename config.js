@@ -39,26 +39,26 @@ let date = d.toLocaleDateString(locale, {
 const more = String.fromCharCode(8206)
 const readMore = more.repeat(4001)
 
-global.pairing = '6282'
-global.owner = [['62883', 'Arman Maulana (Lynx decode)', true]]
+global.pairing = '6283138010670'
+global.owner = [['6283138010670', 'Iwan Ganteng', true]]
 global.prems = []
-global.nomorbot = '62882' 
-global.nomorown = '62882' 
+global.nomorbot = '6283138010670' 
+global.nomorown = '6283138010670' 
 
 global.readMore = readMore
-global.author = 'Arman Maulana (Lynx decode)'
+global.author = 'Iwan Ganteng (decode)'
 global.sessionId = 'erine'
 global.sessionDir = 'sessions'
 global.autoFollowChannel = false
 global.namebot = 'ERINE-AI'
-global.wm = '© ERINE-AI • Arman Maulana (Lynx decode)'
+global.wm = '© ERINE-AI • Iwan Ganteng'
 global.watermark = wm
 global.botdate = `⫹⫺ DATE: ${week} ${date}\n⫹⫺ 𝗧𝗶𝗺𝗲: ${wktuwib}`
 global.bottime = `T I M E : ${wktuwib}`
 global.week = `${week} ${date}`
 global.wibb = `${wktuwib}`
 global.stickpack = 'ERINE-AI • ELYRINE'
-global.stickauth = 'lynx decode, whatsapp bot baileys'
+global.stickauth = 'whatsapp bot baileys'
 
 global.stickerConfig = {
   packName: global.stickpack,
@@ -70,7 +70,7 @@ global.community = {
   parent: 'General District',
   dev: ['INF Project', 'Elyra Labs']
 }
-global.developer = 'Arman Maulana (Lynx decode)'
+global.developer = 'Iwan Ganteng'
 
 global.sig = '-'
 global.sgh = '-'
