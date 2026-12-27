@@ -234,7 +234,7 @@ const WA_BROWSER_PRESETS = {
   windows: ['Windows', 'Chrome', '10.0.22631'],
   ubuntu:  ['Ubuntu',  'Chrome', '22.04.4']
 }
-const WA_BROWSER_PRESET = 'macOS'
+const WA_BROWSER_PRESET = 'android'
 const WA_BROWSER_CUSTOM = null
 
 global.waBrowser = WA_BROWSER_CUSTOM

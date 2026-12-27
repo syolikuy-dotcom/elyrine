@@ -40,7 +40,16 @@ function mediaOf(msg) {
     return key ? { type: MEDIA[key], node: c[key] } : null
 }
 
-const isViewOnce = (msg, found) => !!(msg && (msg.viewOnceMessage || msg.viewOnceMessageV2 || msg.viewOnceMessageV2Extension || found?.node?.viewOnce === true))
+function isViewOnce(msg, found) {
+    let cur = msg
+    for (let i = 0; i < 6 && cur; i++) {
+        if (cur.viewOnceMessage || cur.viewOnceMessageV2 || cur.viewOnceMessageV2Extension) return true
+        const k = WRAP.find(w => cur[w]?.message)
+        if (!k) break
+        cur = cur[k].message
+    }
+    return found?.node?.viewOnce === true
+}
 const hasPayload = node => !!(node?.mediaKey && (node.directPath || node.url))
 
 async function download(node, type) {
@@ -57,6 +66,7 @@ let handler = async (m, { conn }) => {
 
     const sources = [
         cache.get(stanzaId)?.message,
+        stanzaId ? global.mediaCache?.get(stanzaId)?.message : null,
         ctx.quotedMessage,
         stanzaId ? conn.loadMessage?.(stanzaId)?.message : null,
         await Promise.resolve(m.getQuotedObj?.()).then(v => v?.message).catch(() => null)
