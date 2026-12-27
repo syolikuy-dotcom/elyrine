@@ -42,6 +42,5 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 handler.help = ['ffloading <nama>|<template 1-3>']
 handler.tags = ['maker']
 handler.command = /^(ffloading)$/i
-handler.register = true
 
 export default handler

@@ -93,7 +93,6 @@ handler.help = ['speedtest']
 handler.tags = ['info']
 handler.command = /^(speedtest|speed)$/i
 
-handler.register = true
 handler.rowner = true
 
 export default handler

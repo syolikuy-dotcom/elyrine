@@ -30,8 +30,7 @@ import { errorText, limitText } from './lib/respon.js'
 import { getTier, quotaOf, isLimitEnabled, isVipActive, isPremiumActive, getLimitCfg, nextResetAt, formatCountdown } from './lib/limit.js'
 import { isChannelJid, isManagedChannel } from './lib/channel.js'
 import { extractButtonId } from './lib/buttonresponse.js'
-import { sendWelcomeSound } from './lib/sambutan.js'
-import { getPreview, sendWithThumb } from './lib/wlthumb.js'
+import { isBotPublic, ensureBotSettings } from './lib/mode.js'
 import { getIndex, computeMatch, fastMatchList } from './lib/pluginindex.js'
 
 const isNumber = x => typeof x === 'number' && !isNaN(x)
@@ -86,30 +85,45 @@ export async function handler(chatUpdate) {
     if (!m) return
     if (global.db.data == null)
         await global.loadDatabase()
+    let silent = false
     try {
         m = smsg(this, m) || m
-        if (!m) return
+        if (!m) { silent = true; return }
         m.t0 = Date.now()
         await this.identity.resolveMessage(m)
         m.exp = 0
         m.limit = 0
+        if (isChannelJid(m.chat)) {
+            if (!m.fromMe && !(await isManagedChannel(this, m.chat))) { silent = true; return }
+        } else if (m.sender.endsWith('@broadcast') || m.sender.endsWith('@newsletter') || m.sender.endsWith('@g.us')) {
+            silent = true
+            return
+        }
+
+        const botJidRaw = conn.decodeJid(this.user?.id || global.conn?.user?.id || '')
+        const ownerNumbers = [botJidRaw, ...(global.owner || []).map(([number]) => number)]
+            .map(v => String(v || '').replace(/[^0-9]/g, '') + '@s.whatsapp.net')
+            .filter(v => v !== '@s.whatsapp.net')
+        const isROwner = ownerNumbers.includes(m.sender)
+        const isOwner = isROwner || m.fromMe
+
+        ensureBotSettings(this)
+        const isPublic = isBotPublic(this)
+        if (!isPublic && !isOwner) {
+            silent = true
+            return
+        }
+        if (m.isBaileys) {
+            silent = true
+            return
+        }
+
         let chat = global.db.data.chats[m.chat]
         try {
-            if (isChannelJid(m.chat)) {
-                if (!m.fromMe && !(await isManagedChannel(this, m.chat))) return
-            } else if (m.sender.endsWith('@broadcast') || m.sender.endsWith('@newsletter') || m.sender.endsWith('@g.us')) return
             let user = global.db.data.users[m.sender]
-            if (typeof user !== 'object')
-                global.db.data.users[m.sender] = {}
-            if (user) {
-                if (!isNumber(user.exp)) user.exp = 0
-                if (!isNumber(user.limit)) user.limit = quotaOf('free')
-                if (!isNumber(user.afk)) user.afk = -1
-                if (!('afkReason' in user)) user.afkReason = ''
-                if (!('banned' in user)) user.banned = false
-            } else
-                global.db.data.users[m.sender] = {
-                    registered: false,
+            if (!user || typeof user !== 'object') {
+                user = global.db.data.users[m.sender] = {
+                    registered: true,
                     role: 'Free user',
                     exp: 0,
                     limit: quotaOf('free'),
@@ -117,39 +131,19 @@ export async function handler(chatUpdate) {
                     afkReason: '',
                     banned: false,
                 }
+            } else {
+                if (!('registered' in user)) user.registered = true
+                if (!isNumber(user.exp)) user.exp = 0
+                if (!isNumber(user.limit)) user.limit = quotaOf('free')
+                if (!isNumber(user.afk)) user.afk = -1
+                if (!('afkReason' in user)) user.afkReason = ''
+                if (!('banned' in user)) user.banned = false
+            }
             chat = global.db.data.chats[m.chat]
             if (m.isGroup) {
-                if (typeof chat !== 'object')
-                    global.db.data.chats[m.chat] = {}
-                chat = global.db.data.chats[m.chat]
-                if (chat) {
-                    if (!('isBanned' in chat)) chat.isBanned = false
-                    if (!('welcome' in chat)) chat.welcome = false
-                    if (!('detect' in chat)) chat.detect = false
-                    if (!('sWelcome' in chat)) chat.sWelcome = ''
-                    if (!('sBye' in chat)) chat.sBye = ''
-                    if (!('sPromote' in chat)) chat.sPromote = ''
-                    if (!('sDemote' in chat)) chat.sDemote = ''
-                    if (!('delete' in chat)) chat.delete = false
-                    if (!('antiLink' in chat)) chat.antiLink = false
-                    if (!('viewonce' in chat)) chat.viewonce = false
-                    if (!('antiToxic' in chat)) chat.antiToxic = false
-                    if (!('simi' in chat)) chat.simi = false
-                    if (!('autoSticker' in chat)) chat.autoSticker = false
-                    if (!('premium' in chat)) chat.premium = false
-                    if (!('premiumTime' in chat)) chat.premiumTime = false
-                    if (!('premnsfw' in chat)) chat.premnsfw = false
-                    if (!('disableLimit' in chat)) chat.disableLimit = false
-                    if (!isNumber(chat.expired)) chat.expired = 0
-                } else
-                    global.db.data.chats[m.chat] = {
+                if (!chat || typeof chat !== 'object') {
+                    chat = global.db.data.chats[m.chat] = {
                         isBanned: false,
-                        welcome: false,
-                        detect: false,
-                        sWelcome: '',
-                        sBye: '',
-                        sPromote: '',
-                        sDemote: '',
                         delete: true,
                         antiLink: false,
                         viewonce: false,
@@ -161,25 +155,26 @@ export async function handler(chatUpdate) {
                         premnsfw: false,
                         disableLimit: false,
                     }
-            }
-            let settings = global.db.data.settings[this.user.jid]
-            if (typeof settings !== 'object') global.db.data.settings[this.user.jid] = {}
-            if (settings) {
-                if (!('public' in settings)) settings.public = true
-                if (!('autoread' in settings)) settings.autoread = false
-                if (!('restrict' in settings)) settings.restrict = false
-                if (!('anticall' in settings)) settings.anticall = true
-            } else global.db.data.settings[this.user.jid] = {
-                public: true,
-                autoread: false,
-                anticall: true,
-                restrict: false
+                } else {
+                    if (!('isBanned' in chat)) chat.isBanned = false
+                    if (!('delete' in chat)) chat.delete = false
+                    if (!('antiLink' in chat)) chat.antiLink = false
+                    if (!('viewonce' in chat)) chat.viewonce = false
+                    if (!('antiToxic' in chat)) chat.antiToxic = false
+                    if (!('simi' in chat)) chat.simi = false
+                    if (!('autoSticker' in chat)) chat.autoSticker = false
+                    if (!('premium' in chat)) chat.premium = false
+                    if (!('premiumTime' in chat)) chat.premiumTime = false
+                    if (!('premnsfw' in chat)) chat.premnsfw = false
+                    if (!('disableLimit' in chat)) chat.disableLimit = false
+                    if (!isNumber(chat.expired)) chat.expired = 0
+                }
             }
         } catch (e) {
             console.error(e)
         }
-        if (opts['pconly'] && m.chat.endsWith('g.us')) return
-        if (opts['gconly'] && !m.chat.endsWith('g.us') && !isChannelJid(m.chat)) return
+        if (opts['pconly'] && m.chat.endsWith('g.us')) { silent = true; return }
+        if (opts['gconly'] && !m.chat.endsWith('g.us') && !isChannelJid(m.chat)) { silent = true; return }
         if (typeof m.text !== 'string') m.text = ''
         if (!m.text) {
             const btnId = extractButtonId(m.message)
@@ -189,16 +184,8 @@ export async function handler(chatUpdate) {
                 m.isButtonResponse = true
             }
         }
-        const isROwner = [conn.decodeJid(global.conn.user.id), ...global.owner.map(([number]) => number)].map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
-        const isOwner = isROwner || m.fromMe
         const _dbu = global.db.data.users[m.sender]
         const isPrems = isROwner || isPremiumActive(_dbu) || isVipActive(_dbu)
-        const selfMode = !!(global.opts && global.opts.self)
-        const dbPublic = !!(global.db.data.settings[this.user.jid] && global.db.data.settings[this.user.jid].public)
-        const isPublic = dbPublic || !selfMode
-        if (!isPublic && !isOwner && !m.fromMe) return
-
-        if (m.isBaileys) return
         m.exp += Math.ceil(Math.random() * 10)
 
         let usedPrefix
@@ -323,7 +310,7 @@ export async function handler(chatUpdate) {
                 if (m.chat in global.db.data.chats || m.sender in global.db.data.users) {
                     let _chat = global.db.data.chats[m.chat]
                     let _dbUser = global.db.data.users[m.sender]
-                    if (!['owner/unbanchat.js', 'owner/exec.js', 'owner/exec2.js', 'group/delete.js'].includes(name) && _chat?.isBanned)
+                    if (!['owner/unbanchat.js', 'owner/exec.js', 'owner/exec2.js'].includes(name) && _chat?.isBanned)
                         return
                     if (name != 'owner/unbanuser.js' && _dbUser?.banned)
                         return
@@ -356,10 +343,6 @@ export async function handler(chatUpdate) {
                 }
                 if (plugin.private && m.isGroup) {
                     fail('private', m, this)
-                    continue
-                }
-                if (plugin.register == true && _user.registered == false) {
-                    fail('unreg', m, this)
                     continue
                 }
                 m.isCommand = true
@@ -445,6 +428,7 @@ export async function handler(chatUpdate) {
     } catch (e) {
         console.error(e)
     } finally {
+        if (silent) return
         let user, stats = global.db.data.stats
         if (m) {
             if (m.sender && (user = global.db.data.users[m.sender])) {
@@ -485,182 +469,17 @@ export async function handler(chatUpdate) {
             conn.readMessages([m.key]).catch(() => { })
     }
 }
-export async function participantsUpdate({ id, participants, action, simulate = false }) {
-    if (opts['self']) return
-    if (this.isInit && !simulate) return
-    if (global.db.data == null)
-        await loadDatabase()
-    let chat = global.db.data.chats[id] || {}
-    let text = ''
-    switch (action) {
-        case 'add':
-        case 'remove':
-            if (chat.welcome) {
-                let groupMetadata = (conn.chats[id] || {}).metadata || await this.groupMetadata(id)
-                let welcomeSent = false
-
-                for (let user of participants) {
-                    if (action === 'add') {
-                        await delay(1000)
-                    }
-
-                    let userJid
-                    if (typeof user === 'string') {
-                        userJid = user
-                    } else if (typeof user === 'object' && user !== null) {
-                        userJid = user.phoneNumber || user.id || user.jid
-                    }
-                    userJid = String(userJid || '').decodeJid()
-
-                    const groupMember = groupMetadata.participants?.find(
-                        p => p.id === userJid || p.lid === userJid
-                    )
-
-                    if (groupMember) {
-                        if (groupMember.id && !groupMember.id.includes('@lid')) {
-                            userJid = groupMember.id
-                        } else {
-                            console.log('[LID JID USED — no phone JID detected]')
-                        }
-                    }
-
-                    userJid = this.getJid(userJid) || userJid
-
-                    const thumbKind = action === 'add' ? 'welcome' : 'left'
-                    const customLp = await getPreview(thumbKind).catch(() => null)
-                    let pp;
-                    try {
-                        if (customLp) throw null
-                        const pps = await this.profilePictureUrl(userJid, 'image')
-                            .catch(_ => 'https://s3.ryzumi.net/administrator/ryzumi-perm/bot-whatsapp/default_pp.jpg')
-
-                        const ppB = Buffer.from(await (await fetch(pps, { signal: AbortSignal.timeout(10000) })).arrayBuffer())
-                        if (ppB?.length) {
-                            pp = await Promise.race([uploadPomf(ppB), delay(12000).then(() => pps)]).catch(() => pps)
-                        }
-                    } catch (err) {
-                        if (err) console.log('[AVATAR]', err?.cause?.code || err?.message || err)
-                    }
-
-                    const safeName = async () => {
-                        try {
-                            const nm = await Promise.resolve(this.getName(userJid))
-                            return (nm && String(nm).trim()) || null
-                        } catch {
-                            return null
-                        }
-                    }
-
-                    const username = (await safeName()) || userJid.split('@')[0]
-                    const gcname = groupMetadata.subject || 'Unknown'
-                    const gcMem = groupMetadata.participants?.length || 0
-
-                    const welcomeBg = 'https://s3.ryzumi.net/administrator/ryzumi-perm/bot-whatsapp/welcome.jpg'
-                    const leaveBg = 'https://s3.ryzumi.net/administrator/ryzumi-perm/bot-whatsapp/goodbye.jpg'
-
-                    text = (
-                        action === 'add'
-                            ? (chat.sWelcome || this.welcome || 'Welcome, @user!')
-                            : (chat.sBye || this.bye || 'Bye, @user!')
-                    )
-                        .replace(/@namegc|@subject/g, gcname)
-                        .replace(/@deskgc|@desc/g, groupMetadata.desc || '')
-                        .replace(/@member/g, String(gcMem))
-                        .replace(/@user/g, '@' + (userJid.split('@')[0] || username))
-
-                    const wel = `${APIs.ryzumi}/api/image/welcome?username=${encodeURIComponent(username)}&group=${encodeURIComponent(gcname)}&avatar=${encodeURIComponent(pp || '')}&bg=${encodeURIComponent(welcomeBg)}&member=${gcMem}`
-                    const lea = `${APIs.ryzumi}/api/image/leave?username=${encodeURIComponent(username)}&group=${encodeURIComponent(gcname)}&avatar=${encodeURIComponent(pp || '')}&bg=${encodeURIComponent(leaveBg)}&member=${gcMem}`
-
-                    let sent = false
-                    let imgBuf = null
-                    if (customLp) {
-                        try { sent = await sendWithThumb(this, id, thumbKind, text, [userJid]) }
-                        catch (e) { console.log('[WELCOME THUMB]', e?.message || e) }
-                    }
-                    if (!sent) try {
-                        const r = await fetch(action === 'add' ? wel : lea, { signal: AbortSignal.timeout(15000) })
-                        if (r.ok) {
-                            const b = Buffer.from(await r.arrayBuffer())
-                            if (b.length > 1000) imgBuf = b
-                        }
-                    } catch (e) {
-                        console.log('[WELCOME IMAGE]', e?.cause?.code || e?.message || e)
-                    }
-                    if (imgBuf) {
-                        try {
-                            await this.sendMessage(id, { image: imgBuf, caption: text, mentions: [userJid] })
-                            sent = true
-                        } catch (e) {
-                            console.log('[WELCOME SEND IMAGE]', e?.message || e)
-                        }
-                    }
-                    if (!sent) {
-                        try {
-                            await this.sendMessage(id, { text, mentions: [userJid] })
-                            sent = true
-                        } catch (e) {
-                            console.log('[WELCOME SEND TEXT]', e?.message || e)
-                        }
-                    }
-                    console.log('[WELCOME]', id, userJid, sent ? 'terkirim' : 'gagal')
-                    if (sent) welcomeSent = true
-                }
-                if (action === 'add' && welcomeSent) {
-                    await delay(1500)
-                    await sendWelcomeSound(this, id).catch(e => console.log('[SAMBUTAN]', e?.message || e))
-                }
-            } else {
-                console.log('[WELCOME SYSTEM DISABLED]')
-            }
-            break
-        case 'promote':
-            text = (chat.sPromote || this.spromote || conn.spromote || '@user ```is now Admin```')
-        case 'demote':
-            if (!text)
-                text = (chat.sDemote || this.sdemote || conn.sdemote || '@user ```is no longer Admin```')
-
-            let user0 = participants[0]
-            if (user0) {
-                let userJid = String(user0).decodeJid()
-                userJid = this.getJid(userJid) || userJid
-                text = text.replace('@user', '@' + userJid.split('@')[0])
-            } else {
-                text = text.replace('@user', '')
-            }
-
-            if (chat.detect) {
-                this.sendMessage(id, {
-                    text,
-                    mentions: this.parseMention(text)
-                })
-            }
-            break
-    }
+export async function participantsUpdate() {
+    return
 }
 
-export async function groupsUpdate(groupsUpdate) {
-    if (opts['self']) return
-    for (const groupUpdate of groupsUpdate) {
-        const id = groupUpdate.id
-        if (!id) continue
-        let chats = global.db.data.chats[id],
-            text = ''
-        if (!chats?.detect) continue
-        if (groupUpdate.desc) text = (chats.sDesc || this.sDesc || conn.sDesc || '```Description has been changed to```\n@desc').replace('@desc', groupUpdate.desc)
-        if (groupUpdate.subject) text = (chats.sSubject || this.sSubject || conn.sSubject || '```Subject has been changed to```\n@subject').replace('@subject', groupUpdate.subject)
-        if (groupUpdate.icon) text = (chats.sIcon || this.sIcon || conn.sIcon || '```Icon has been changed to```').replace('@icon', groupUpdate.icon)
-        if (groupUpdate.revoke) text = (chats.sRevoke || this.sRevoke || conn.sRevoke || '```Group link has been changed to```\n@revoke').replace('@revoke', groupUpdate.revoke)
-        if (groupUpdate.announce == true) text = (chats.sAnnounceOn || this.sAnnounceOn || conn.sAnnounceOn || '*Group has been closed!*')
-        if (groupUpdate.announce == false) text = (chats.sAnnounceOff || this.sAnnounceOff || conn.sAnnounceOff || '*Group has been open!*')
-        if (groupUpdate.restrict == true) text = (chats.sRestrictOn || this.sRestrictOn || conn.sRestrictOn || '*Group has been all participants!*')
-        if (groupUpdate.restrict == false) text = (chats.sRestrictOff || this.sRestrictOff || conn.sRestrictOff || '*Group has been only admin!*')
-        if (!text) continue
-        await this.sendMessage(id, { text: text.trim() }).catch(console.error)
-    }
+export async function groupsUpdate() {
+    return
 }
 
 export async function deleteUpdate(message) {
     try {
+        if (!isBotPublic(this)) return
         const { fromMe, id, participant } = message
         if (fromMe) return
 
@@ -710,7 +529,6 @@ global.dfail = (type, m, conn) => {
         private: '*PRIVATE CHAT* • CMD INI HANYA BISA DIPAKAI DI PRIVATE CHAT',
         admin: '*ONLY ADMIN* • CMD INI HANYA UNTUK ADMIN GROUP',
         botAdmin: '*ONLY BOT ADMIN* • CMD INI HANYA BISA DIGUNAKAN KETIKA BOT MENJADI ADMIN',
-        unreg: '*YOU ARE NOT REGISTERED YET* • KETIK .daftar UNTUK BISA MENGGUNAKAN FITUR INI',
         restrict: '*RESTRICT* • RESTRICT BELUM DINYALAKAN DICHAAT INI',
     }[type]
     if (msg) return conn.reply(m.chat, msg, m)

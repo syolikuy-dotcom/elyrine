@@ -158,6 +158,5 @@ handler.help = ['ytmp4 <link/judul YouTube>']
 handler.tags = ['downloader']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

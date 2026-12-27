@@ -148,6 +148,5 @@ handler.help = ['callplay <judul/link>']
 handler.tags = ['tools']
 handler.command = /^(callplay|cplay|telponmusik)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

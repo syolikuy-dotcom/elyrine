@@ -117,6 +117,5 @@ handler.tags = ['tools']
 handler.command = ['tomp3', 'toaudio']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

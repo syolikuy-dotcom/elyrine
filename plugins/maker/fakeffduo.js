@@ -89,7 +89,6 @@ handler.help = ['fakeffduo <nama1>|<nama2>']
 handler.tags = ['maker']
 handler.command = /^(fakeffduo|ffduo)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

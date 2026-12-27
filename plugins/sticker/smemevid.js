@@ -103,6 +103,5 @@ handler.help = ['smemevid <atas>|<bawah> (balas video)']
 handler.tags = ['sticker']
 handler.command = /^(smemevid|smemevideo)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

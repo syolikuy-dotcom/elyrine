@@ -197,6 +197,5 @@ handler.help = ['stickerly <kata kunci>']
 handler.tags = ['sticker']
 handler.command = /^(stickerly|stikerly)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

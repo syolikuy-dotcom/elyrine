@@ -59,6 +59,5 @@ let handler = async (m, { conn, text, usedPrefix, isOwner }) => {
 handler.help = ['callstop', 'callstop list']
 handler.tags = ['tools']
 handler.command = /^(callstop|stopcall|endcall)$/i
-handler.register = true
 
 export default handler

@@ -204,7 +204,6 @@ handler.help = ['createpanel <nomor> <ramGB> <diskGB> <cpu%> <hari>']
 handler.tags = ['pterodatyle']
 handler.command = /^(createpanel|buatpanel)$/i
 handler.owner = true
-handler.register = true
 
 export default handler
 

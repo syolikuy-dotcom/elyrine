@@ -434,6 +434,5 @@ let handler = async (m, { conn, text, command, usedPrefix: p = '.' }) => {
 handler.help = ['akankah', 'apakah', 'bagaimana', 'benarkah', 'berapa', 'bisakah', 'coba', 'dimana', 'haruskah', 'kapan', 'kapankah', 'kerangajaib', 'mengapa', 'alasan'].map(c => c + (c === 'alasan' ? '' : ' <pertanyaan>'))
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

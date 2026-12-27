@@ -380,7 +380,6 @@ let handler = (m, ctx) => runScope('menu', () => menuHandler(m, ctx))
 handler.help = ['menu']
 handler.tags = ['main']
 handler.command = /^(menu)$/i
-handler.register = true
 handler.exp = 3
 
 export default handler

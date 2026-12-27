@@ -70,6 +70,5 @@ handler.help = ['reminivideo']
 handler.tags = ['video']
 handler.command = /^(reminivideo|hdvid)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

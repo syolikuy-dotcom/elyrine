@@ -32,7 +32,6 @@ handler.help = ['report']
 handler.tags = ['info']
 handler.command = /^(report)$/i
 
-handler.register = true
 handler.disable = false
 
 export default handler

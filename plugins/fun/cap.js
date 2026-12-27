@@ -67,6 +67,5 @@ handler.tags = ['fun']
 handler.command = /^(cap|delcap)$/i
 handler.group = true
 handler.admin = true
-handler.register = true
 
 export default handler

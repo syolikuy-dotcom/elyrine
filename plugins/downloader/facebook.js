@@ -115,7 +115,6 @@ handler.help = ['facebook <url>', 'fb']
 handler.tags = ['downloader']
 handler.command = /^(fb|facebook)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

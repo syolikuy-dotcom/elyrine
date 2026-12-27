@@ -54,6 +54,5 @@ handler.tags = ['premium']
 handler.command = /^(amprem)$/i
 handler.premium = true
 handler.limit = true
-handler.register = true
 
 export default handler

@@ -56,6 +56,5 @@ handler.help = ['remini']
 handler.tags = ['image']
 handler.command = /^(remini)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

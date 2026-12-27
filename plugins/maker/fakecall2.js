@@ -60,6 +60,5 @@ handler.help = ['fakecall2 <nama | durasi>']
 handler.tags = ['maker']
 handler.command = /^(fakecall2)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

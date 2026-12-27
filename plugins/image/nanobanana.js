@@ -65,6 +65,5 @@ handler.help = ['nanobanana <prompt | style>', 'nbupscale']
 handler.tags = ['image']
 handler.command = /^(nanobanana|nbupscale)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

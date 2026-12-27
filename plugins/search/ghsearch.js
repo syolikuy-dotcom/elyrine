@@ -79,6 +79,5 @@ handler.help = ['githubsearch <kata kunci>']
 handler.tags = ['search']
 handler.command = /^(githubsearch|ghsearch)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

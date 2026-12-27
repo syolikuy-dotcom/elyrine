@@ -74,6 +74,5 @@ handler.tags = ['maker']
 handler.command = /^(ttdm)$/i
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

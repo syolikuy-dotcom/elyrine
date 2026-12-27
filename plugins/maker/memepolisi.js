@@ -68,6 +68,5 @@ handler.help = ['memepolisi <username>|<teks>']
 handler.tags = ['maker']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

@@ -153,6 +153,5 @@ handler.help = ['fakeplaylist (reply/kirim foto)']
 handler.tags = ['maker']
 handler.command = /^(fakeplaylist)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

@@ -28,7 +28,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 }
 
 handler.help = ['cekexpired']
-handler.tags = ['group']
+handler.tags = ['expired']
 handler.command = /^(cekexpired|cekkadaluarsa|checkexpired|checkkadaluarsa)$/i
 handler.group = true
 

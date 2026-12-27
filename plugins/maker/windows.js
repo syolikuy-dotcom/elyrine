@@ -87,7 +87,6 @@ handler.help = ['windows <teks>']
 handler.tags = ['maker']
 handler.command = /^(windows|window)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

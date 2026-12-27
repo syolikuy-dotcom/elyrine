@@ -91,7 +91,6 @@ handler.help = ['viu']
 handler.tags = ['premium']
 handler.command = /^(viu)$/i
 handler.limit = true
-handler.register = true
 handler.premium = true
 
 export default handler

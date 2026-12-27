@@ -83,6 +83,5 @@ handler.help = ['tempmail']
 handler.tags = ['tempail']
 handler.command = /^(tempmail)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

@@ -86,6 +86,5 @@ handler.help = ['tutupmuka (kirim/reply foto)']
 handler.tags = ['maker']
 handler.command = /^(tutupmuka)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

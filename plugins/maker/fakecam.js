@@ -103,6 +103,5 @@ handler.help = ['camscreen (reply/kirim foto)']
 handler.tags = ['maker']
 handler.command = /^(camscreen|fakecam)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

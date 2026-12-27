@@ -1403,6 +1403,5 @@ let handler = async (m, { conn, text, command, usedPrefix: p = '.' }) => {
 handler.help = ['cekgay', 'ceklesbi', 'cekbodoh', 'ceksange', 'ceksetan', 'cekbucin', 'ceksial', 'cekalim', 'cekbego', 'cekharam', 'cekstres', 'ceksadboy', 'cekdosa', 'cekstalker', 'cekwatak', 'pacarcheck', 'aura', 'ceksetia', 'cekmusuh', 'cekotot', 'cekperforma', 'cekkhodam', 'cekiq', 'cekprofil', 'daftarcek']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

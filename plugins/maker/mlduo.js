@@ -87,6 +87,5 @@ handler.help = ['mlduo <nama1>|<nama2> (balas album 2 foto)']
 handler.tags = ['maker']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

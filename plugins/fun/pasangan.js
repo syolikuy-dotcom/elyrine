@@ -240,6 +240,5 @@ handler.before = async function (m) {
 handler.help = ['tembak @user', 'terima', 'tolak', 'putus', 'cekpacar', 'confess nomor|pesan']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

@@ -91,7 +91,6 @@ handler.help = ['netflix']
 handler.tags = ['premium']
 handler.command = /^(nftoken|neflix)$/i
 handler.limit = true
-handler.register = true
 handler.premium = true
 
 export default handler

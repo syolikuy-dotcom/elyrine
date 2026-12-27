@@ -130,6 +130,5 @@ handler.help = ['photolive']
 handler.command = ['photolive']
 handler.tags = ['tools']
 handler.limit = true
-handler.register = true
 
 export default handler

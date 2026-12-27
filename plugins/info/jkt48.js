@@ -71,6 +71,5 @@ handler.help = ['jkt48news [halaman]', 'jkt48news detail <slug|url>']
 handler.tags = ['info']
 handler.command = /^jkt48news$/i
 handler.limit = true
-handler.register = true
 
 export default handler

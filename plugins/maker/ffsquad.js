@@ -60,6 +60,5 @@ handler.help = ['ffsquad <nama1|nama2|nama3|nama4|lobby>']
 handler.tags = ['maker']
 handler.command = /^(ffsquad)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

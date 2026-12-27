@@ -86,6 +86,5 @@ handler.help = ['youdied (reply foto tanpa background)']
 handler.tags = ['maker']
 handler.command = /^(youdied)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

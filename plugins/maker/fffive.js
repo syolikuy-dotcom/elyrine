@@ -42,6 +42,5 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
 handler.help = ['fffive <nama1>|<nama2>|<nama3>|<nama4>|<nama5>']
 handler.tags = ['maker']
 handler.command = /^(fffive)$/i
-handler.register = true
 
 export default handler

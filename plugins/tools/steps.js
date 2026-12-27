@@ -32,6 +32,5 @@ handler.help = ['steps', 'steps progress', 'steps metadata']
 handler.tags = ['tools']
 handler.command = /^(steps)$/i
 handler.limit = false
-handler.register = false
 
 export default handler

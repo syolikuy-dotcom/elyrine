@@ -220,7 +220,6 @@ handler.help = [
 handler.tags = ['maker']
 handler.command = /^(fakenotif)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

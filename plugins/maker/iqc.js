@@ -121,6 +121,5 @@ Fake chat WhatsApp iPhone.
 handler.help = ['iqc <teks>', 'iqc <teks> | <nama> | <pesan reply>']
 handler.tags = ['maker']
 handler.command = /^(iqc)$/i
-handler.register = true
 
 export default handler

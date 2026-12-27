@@ -43,7 +43,6 @@ handler.help = ['tovideo']
 handler.tags = ['maker']
 handler.command = ['tovideo', 'tomp4']
 
-handler.register = true
 handler.limit = 2
 
 export default handler

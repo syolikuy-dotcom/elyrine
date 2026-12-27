@@ -71,6 +71,5 @@ handler.help = ['hd']
 handler.tags = ['image']
 handler.command = /^(hd)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

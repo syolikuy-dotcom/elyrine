@@ -342,6 +342,5 @@ handler.help = ['play2 <judul / link youtube>']
 handler.tags = ['music']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

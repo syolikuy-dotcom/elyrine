@@ -167,6 +167,5 @@ handler.help = ['npm <query>']
 handler.tags = ['search']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

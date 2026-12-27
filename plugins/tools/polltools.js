@@ -405,6 +405,5 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 handler.help = ['kumpul', 'pdfbuat', 'kolase', 'slideshow', 'zipkan', 'gabungvideo', 'gabungaudio', 'mixav']
 handler.tags = ['tools']
 handler.command = /^(kumpul|pdfbuat|kolase|slideshow|zipkan|gabungvideo|gabungaudio|mixav)$/i
-handler.register = true
 
 export default handler

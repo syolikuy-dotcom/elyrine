@@ -111,6 +111,5 @@ let handler = async (m, { conn, args, usedPrefix: _p, command }) => {
 handler.help = ['totalfitur']
 handler.tags = ['info']
 handler.command = /^(totalfitur|totalplugin)$/i
-handler.register = true
 
 export default handler

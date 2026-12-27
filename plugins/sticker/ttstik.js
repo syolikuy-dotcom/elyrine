@@ -190,6 +190,5 @@ handler.help = ['ttstik <link tiktok>']
 handler.tags = ['sticker']
 handler.command = /^ttstik$/i
 handler.limit = true
-handler.register = true
 
 export default handler

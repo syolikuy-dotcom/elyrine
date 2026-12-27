@@ -56,6 +56,5 @@ const handler = async (m, { conn, args }) => {
 handler.help = ['cekpanel']
 handler.tags = ['pterodatyle']
 handler.command = /^(cekpanel|mypanel)$/i
-handler.register = true
 
 export default handler

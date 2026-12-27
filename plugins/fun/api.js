@@ -198,6 +198,5 @@ let handler = async (m, { conn, text, command, usedPrefix: p = '.' }) => {
 handler.help = ['quotesimage', 'senja', 'puisi', 'fml', 'meme', 'lahelu', 'barandom', 'cosba', 'simi2 <teks>', 'lifefact <yyyy-mm-dd>', 'superhero <nama>', 'ppcouple', 'artinama2 <nama>', 'fakepilih a,b', 'sad <1-34>']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

@@ -24,7 +24,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     const days = parseInt(args[args.length - 1], 10)
     if (!jid || !days || days <= 0) throw `Contoh:\n• ${usedPrefix + command} @user 30\n• ${usedPrefix + command} 6281234567890 30\n• (reply) ${usedPrefix + command} 30`
     const users = global.db.data.users
-    const u = users[jid] = users[jid] || { registered: false, exp: 0, limit: quotaOf('free'), afk: -1, afkReason: '', banned: false }
+    const u = users[jid] = users[jid] || { registered: true, exp: 0, limit: quotaOf('free'), afk: -1, afkReason: '', banned: false }
     const now = Date.now()
     u.vipTime = (u.vipTime > now ? u.vipTime : now) + days * 86400000
     u.vip = true

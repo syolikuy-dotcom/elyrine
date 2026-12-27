@@ -86,6 +86,5 @@ handler.help = ['pelet (kirim/reply foto)']
 handler.tags = ['maker']
 handler.command = /^(pelet)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

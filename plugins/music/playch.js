@@ -225,6 +225,5 @@ handler.help = ['playch <judul / link>', 'playch <judul / link> | <nomor|owner|i
 handler.tags = ['music']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

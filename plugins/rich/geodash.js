@@ -45,6 +45,5 @@ let handler = async (m, { conn }) => {
 handler.help = ['geodash']
 handler.tags = ['rich']
 handler.command = /^(geodash)$/i
-handler.register = true
 
 export default handler

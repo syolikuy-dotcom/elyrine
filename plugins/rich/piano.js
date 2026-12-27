@@ -45,6 +45,5 @@ let handler = async (m, { conn }) => {
 handler.help = ['piano']
 handler.tags = ['rich']
 handler.command = /^(piano)$/i
-handler.register = true
 
 export default handler

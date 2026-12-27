@@ -10,8 +10,10 @@
         "plugins": "plugins"
     },
     "scripts": {
-        "start": "node index.js",
-        "dev": "nodemon index.js",
+        "start": "node server.js",
+        "dev": "node server.js",
+        "bot": "node index.js",
+        "build": "node test.js",
         "test": "node test.js"
     },
     "keywords": [

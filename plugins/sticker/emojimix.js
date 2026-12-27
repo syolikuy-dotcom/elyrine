@@ -51,6 +51,5 @@ handler.help = ['emojimix <emoji>+<emoji>']
 handler.tags = ['sticker']
 handler.command = /^(emojimix|emomix)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

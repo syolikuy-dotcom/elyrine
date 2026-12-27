@@ -103,6 +103,5 @@ handler.tags = ['search']
 handler.command = /^(spotifys|spsearch)$/i
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

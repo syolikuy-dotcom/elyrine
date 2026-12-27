@@ -168,6 +168,5 @@ handler.tags = ['downloader']
 handler.command = /^(pin|pindl)$/i
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

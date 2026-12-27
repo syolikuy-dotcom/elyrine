@@ -101,6 +101,5 @@ handler.help = ['bratvid2 <teks>']
 handler.tags = ['sticker']
 handler.command = /^(bratvid2)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

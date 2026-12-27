@@ -233,6 +233,5 @@ let handler = async (m, { text, command, usedPrefix: p = '.' }) => {
 handler.help = ['ramalan <zodiak|tgl-bln>', 'ramal', 'tarot [3]', 'mimpi <nama>', 'soulmatch nama1|nama2']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

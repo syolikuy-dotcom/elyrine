@@ -73,6 +73,5 @@ const handler = async (m, { conn, args, usedPrefix, command }) => {
 handler.help = ['iqcdark <teks>']
 handler.tags = ['maker']
 handler.command = /^(iqcdark)$/i
-handler.register = true
 
 export default handler

@@ -467,6 +467,5 @@ let handler = async (m, { command }) => {
 handler.help = ['quotesbacot', 'quotesbijak', 'quotesbucin', 'quotesgalau', 'quotesgombal', 'quotesheker', 'quotesislami', 'quotesmotivasi']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

@@ -53,6 +53,5 @@ handler.help = ['igqc <teks>']
 handler.tags = ['maker']
 handler.command = /^(igqc)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

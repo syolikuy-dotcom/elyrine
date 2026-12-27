@@ -29,6 +29,5 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 handler.help = ['hbd <nama>']
 handler.tags = ['rich']
 handler.command = /^(hbd|ultah|ulangtahun|birthday|happybirthday)$/i
-handler.register = true
 
 export default handler

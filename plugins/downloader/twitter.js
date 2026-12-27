@@ -164,6 +164,5 @@ handler.help = ['twitter <link>', 'x <link>']
 handler.tags = ['downloader']
 handler.command = /^(twitter|x)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

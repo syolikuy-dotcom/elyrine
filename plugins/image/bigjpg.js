@@ -79,6 +79,5 @@ handler.help = ['bigjpg [style] [noise]']
 handler.tags = ['image']
 handler.command = /^(bigjpg)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

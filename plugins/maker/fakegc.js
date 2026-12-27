@@ -57,6 +57,5 @@ handler.help = ['fakegc <nama grup | anggota>']
 handler.tags = ['maker']
 handler.command = /^(fakegc)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

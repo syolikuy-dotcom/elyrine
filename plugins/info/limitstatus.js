@@ -56,7 +56,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['limitstatus', 'limitinfo']
-handler.tags = ['info', 'group']
+handler.tags = ['info']
 handler.command = /^(limitstatus|limitinfo|ceklimit)$/i
 
 export default handler

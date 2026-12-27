@@ -69,6 +69,5 @@ handler.help = ['brat3 <atas | tengah | bawah>']
 handler.tags = ['sticker']
 handler.command = /^(brat3)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

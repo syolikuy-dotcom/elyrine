@@ -107,6 +107,5 @@ handler.help = ['ig <link>']
 handler.tags = ['downloader']
 handler.command = /^(ig|instagram)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

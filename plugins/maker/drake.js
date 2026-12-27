@@ -45,6 +45,5 @@ handler.help = ['drake <teks1 | teks2>']
 handler.tags = ['maker']
 handler.command = /^(drake)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

@@ -153,7 +153,6 @@ handler.help = ['lyrics <judul lagu>']
 handler.tags = ['search']
 handler.command = /^(lyrics|lirik)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

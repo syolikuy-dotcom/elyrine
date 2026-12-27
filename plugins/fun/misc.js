@@ -396,6 +396,5 @@ let handler = async (m, { conn, text, command, usedPrefix: p = '.' }) => {
 handler.help = ['gachanasip', 'bluearchive', 'animeinfo <judul>', 'animerandom', 'storyanime', 'animequotes', 'ongoing', 'qislam', 'pantun2', 'sertifikat2 <nama>', 'renungan']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

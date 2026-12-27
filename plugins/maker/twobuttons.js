@@ -45,6 +45,5 @@ handler.help = ['twobuttons <teks1 | teks2 | teks3>']
 handler.tags = ['maker']
 handler.command = /^(twobuttons)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

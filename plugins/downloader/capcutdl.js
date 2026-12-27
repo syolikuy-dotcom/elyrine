@@ -69,6 +69,5 @@ handler.tags = ['downloader']
 handler.command = /^(capcutdl|ccdl)$/i
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

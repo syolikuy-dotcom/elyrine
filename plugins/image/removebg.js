@@ -195,6 +195,5 @@ handler.help = ['removebg (reply/kirim foto)']
 handler.tags = ['image']
 handler.command = /^(removebg)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

@@ -79,7 +79,6 @@ handler.help = ['toimg (reply)']
 handler.tags = ['maker']
 handler.command = ['toimg']
 
-handler.register = true
 handler.limit = true
 
 export default handler

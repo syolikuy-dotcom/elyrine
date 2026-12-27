@@ -43,6 +43,5 @@ handler.help = ['jarvismeme <teks>']
 handler.tags = ['maker']
 handler.command = /^(jarvismeme)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

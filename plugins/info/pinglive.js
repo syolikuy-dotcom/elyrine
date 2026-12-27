@@ -282,6 +282,5 @@ handler.help = ['ping2']
 handler.tags = ['info']
 handler.command = /^(ping2|pinglive)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

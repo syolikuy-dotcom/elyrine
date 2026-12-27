@@ -27,6 +27,5 @@ let handler = async (m, { conn }) => {
 handler.help = ['flappy']
 handler.tags = ['rich']
 handler.command = /^(flappy|flappylive)$/i
-handler.register = true
 
 export default handler

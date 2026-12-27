@@ -82,7 +82,6 @@ handler.help = ['fakeovo <nominal>']
 handler.tags = ['maker']
 handler.command = /^(fakeovo|ovo)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

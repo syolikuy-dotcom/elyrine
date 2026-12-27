@@ -35,7 +35,6 @@ handler.command = handler.help = ['ip']
 handler.tags = ['tools']
 
 handler.limit = true
-handler.register = true
 
 export default handler
 

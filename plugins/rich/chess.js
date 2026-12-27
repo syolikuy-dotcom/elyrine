@@ -27,6 +27,5 @@ let handler = async (m, { conn }) => {
 handler.help = ['chess']
 handler.tags = ['rich']
 handler.command = /^(chess|catur)$/i
-handler.register = true
 
 export default handler

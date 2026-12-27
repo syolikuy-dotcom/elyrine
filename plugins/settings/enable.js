@@ -16,8 +16,10 @@
   izin tertulis dari developer. Jangan hapus kredit ini.
 */
 
+import { setBotPublic } from '../../lib/mode.js'
+
 var handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isROwner }) => {
-  const sections = "List Options :\n✨ | Welcome\n🚫 | Delete\n👁 | Antiviewonce\n🤖 | Self\n🌎 | Public\n🗣️ | Simi\n🔞 | Nsfw\n🌟 | PremNsfwChat\n🔗 | Antilink\n☎ | AntiCall\n🚫 | Antidelete\n📩 | Antispam\n🖼 | Autosticker\n⏏️ | Autolevelup\n🔎 | Detect\n❗ | Restrict\n😐 | Nyimak\n☑️ | Autoread\n💬 | PcOnly\n🏢 | GcOnly\n📷 | SwOnly\n🎌| AnimeUpdate\n📺 | Ryzuminime Update\n🎫 | Limit\n";
+  const sections = "List Options :\n🚫 | Delete\n👁 | Antiviewonce\n🤖 | Self / Private\n🌎 | Public\n🗣️ | Simi\n🔞 | Nsfw\n🌟 | PremNsfwChat\n🔗 | Antilink\n☎ | AntiCall\n🚫 | Antidelete\n📩 | Antispam\n🖼 | Autosticker\n⏏️ | Autolevelup\n❗ | Restrict\n😐 | Nyimak\n☑️ | Autoread\n💬 | PcOnly\n🏢 | GcOnly\n📷 | SwOnly\n🎌| AnimeUpdate\n📺 | Ryzuminime Update\n🎫 | Limit\n";
   const contoh = sections + usedPrefix + "enable self";
   let isEnable = /true|enable|(turn)?on/i.test(command);
   let chat = global.db.data.chats[m.chat];
@@ -27,26 +29,6 @@ var handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
   let isAll = false, isUser = false;
 
   switch (type) {
-    case 'welcome':
-      if (!m.isGroup) {
-        if (!isOwner) {
-          return await conn.reply(m.chat, 'Only owner can use this command in private chat!', m);
-        }
-      } else if (!isAdmin) {
-        return await conn.reply(m.chat, 'Only admin can use this command in group chat!', m);
-      }
-      chat.welcome = isEnable;
-      break;
-    case 'detect':
-      if (!m.isGroup) {
-        if (!isOwner) {
-          return await conn.reply(m.chat, 'Only owner can use this command in private chat!', m);
-        }
-      } else if (!isAdmin) {
-        return await conn.reply(m.chat, 'Only admin can use this command in group chat!', m);
-      }
-      chat.detect = isEnable;
-      break;
     case 'viewonce':
     case 'antiviewonce':
       if (m.isGroup) {
@@ -76,20 +58,19 @@ var handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
       chat.useDocument = isEnable;
       break;
     case 'self':
+    case 'private':
       isAll = true;
-      if (!isROwner) {
-        return await conn.reply(m.chat, 'Only regular owner can use this command!', m);
+      if (!isOwner) {
+        return await conn.reply(m.chat, 'Only owner can use this command!', m);
       }
-      global.opts['self'] = isEnable;
-      if (global.db?.data?.settings?.[conn.user.jid]) global.db.data.settings[conn.user.jid].public = !isEnable;
+      setBotPublic(conn, !isEnable);
       break;
     case 'public':
       isAll = true;
-      if (!isROwner) {
-        return await conn.reply(m.chat, 'Only regular owner can use this command!', m);
+      if (!isOwner) {
+        return await conn.reply(m.chat, 'Only owner can use this command!', m);
       }
-      global.opts['self'] = !isEnable;
-      if (global.db?.data?.settings?.[conn.user.jid]) global.db.data.settings[conn.user.jid].public = !!isEnable;
+      setBotPublic(conn, isEnable);
       break;
     case 'antilink':
       if (m.isGroup) {
@@ -229,7 +210,7 @@ var handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isR
 };
 
 handler.help = ['enable', 'disable'].map(v => v + 'able <option>');
-handler.tags = ['group', 'owner'];
+handler.tags = ['owner'];
 handler.command = /^((en|dis)able|(tru|fals)e|(turn)?o(n|ff))$/i;
 
 export default handler;

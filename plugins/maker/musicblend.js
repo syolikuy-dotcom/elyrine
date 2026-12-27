@@ -71,7 +71,6 @@ handler.help = ['musicblend (kirim/reply foto)']
 handler.tags = ['maker']
 handler.command = /^(musicblend)$/i
 handler.limit = true
-handler.register = true
 handler.wait = true
 
 export default handler

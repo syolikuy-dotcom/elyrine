@@ -639,6 +639,5 @@ let handler = async (m, { conn, text, command, usedPrefix: p = '.' }) => {
 handler.help = ['afirmasi', 'puji', 'dadjoke', 'fakta', 'konspirasi', 'motivasi', 'pantun', 'gombal', 'jokes', 'rizz', 'roast', 'fortune', 'kataharian', 'tantanganharian', 'wordofday', 'secretadmirer', 'magic8ball', 'randomemoji', 'luckynumber', 'ratemyday', 'rate <apa>', 'seberapagila', 'kematian', 'tebakumur <nama>', 'umurhewan <kucing|anjing> <tahun>', 'ngising', 'sifat', 'jodoh @user', 'pilihmakan', 'pilih a | b', 'koin', 'dadu', 'namagen', 'emojify <teks>', 'uwu <teks>', 'halah <teks>', 'gquote', 'lupakan', 'moveon', 'suratcinta <nama>']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

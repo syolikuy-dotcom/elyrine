@@ -27,6 +27,5 @@ let handler = async (m, { conn }) => {
 handler.help = ['dinorun']
 handler.tags = ['rich']
 handler.command = /^(dinorun|dino|dinolive)$/i
-handler.register = true
 
 export default handler

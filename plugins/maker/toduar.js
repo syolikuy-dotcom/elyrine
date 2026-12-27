@@ -91,6 +91,5 @@ const handler = async (m, { conn, usedPrefix, command }) => {
 handler.help = ['toduar']
 handler.tags = ['maker']
 handler.command = /^(toduar)$/i
-handler.register = true
 
 export default handler

@@ -67,6 +67,5 @@ handler.help = ['pins <query>']
 handler.tags = ['search']
 handler.command = /^(pins)$/i
 handler.limit = true
-handler.register = true
 
 export default handler

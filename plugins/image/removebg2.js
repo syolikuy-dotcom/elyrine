@@ -46,6 +46,5 @@ const handler = async (m, { conn, usedPrefix, command }) => {
 handler.help = ['removebg2']
 handler.tags = ['image']
 handler.command = /^(removebg2)$/i
-handler.register = true
 
 export default handler

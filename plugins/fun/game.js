@@ -289,6 +289,5 @@ let handler = async (m, { conn, text, command, usedPrefix: p = '.' }) => {
 handler.help = ['trivia', 'tebakkata', 'guesshilo', 'tebakangka', 'thisorthat', 'wyr', 'nhie', 'truth', 'dare', 'tod', 'spin']
 handler.tags = ['fun']
 handler.command = new RegExp('^(' + Object.keys(MAP).join('|') + ')$', 'i')
-handler.register = true
 
 export default handler

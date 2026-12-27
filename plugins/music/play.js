@@ -173,6 +173,5 @@ handler.help = ['play <judul / link>']
 handler.tags = ['music']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

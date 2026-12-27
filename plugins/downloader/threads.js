@@ -98,6 +98,5 @@ handler.command = ['threads']
 handler.tags = ['downloader']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler

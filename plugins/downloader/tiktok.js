@@ -186,6 +186,5 @@ handler.help = ['tiktok <link tiktok>']
 handler.tags = ['downloader']
 handler.wait = true
 handler.limit = true
-handler.register = true
 
 export default handler
